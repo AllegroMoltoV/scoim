@@ -649,6 +649,11 @@ def test_windows_codex_resolver_uses_the_managed_native_executable(
     )
     executable.parent.mkdir(parents=True)
     executable.touch()
+    # Keep the launcher distinct from the managed native executable.
+    launcher = tmp_path / "bin" / "codex.exe"
+    launcher.parent.mkdir()
+    launcher.touch()
+    monkeypatch.setenv("PATH", str(launcher.parent))
     monkeypatch.setenv("CODEX_MANAGED_PACKAGE_ROOT", str(package_root))
 
     resolved, managed_root = _resolve_codex_executable()

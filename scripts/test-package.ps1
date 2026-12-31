@@ -42,7 +42,7 @@ if ($sdist.Count -ne 1) {
     throw "Expected one sdist, found $($sdist.Count)"
 }
 $sdistPath = $sdist[0].FullName
-Invoke-Logged tar.exe --force-local -xzf $sdistPath -C $extractedRoot
+Invoke-Logged $venvPython '-I' -m tarfile --filter data '-e' $sdistPath $extractedRoot
 $sourceRoot = @(Get-ChildItem -LiteralPath $extractedRoot -Directory -ErrorAction Stop)
 if ($sourceRoot.Count -ne 1) {
     throw "Expected one extracted source directory, found $($sourceRoot.Count)"
